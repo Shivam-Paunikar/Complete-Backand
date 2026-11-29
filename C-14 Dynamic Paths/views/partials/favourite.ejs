@@ -1,0 +1,10 @@
+<form action="/favourites" method="POST">
+  <button
+    type="submit"
+    onclick="window.location.href = '/homes'"
+    class="w-full bg-green-400 hover:bg-green-500 text-white font-semibold py-3 px-4 rounded-xl transition duration-300 shadow-md hover:shadow-lg"
+  >
+    Add To Favourites
+  </button>
+  <input type="hidden" name="id" value="<%= home.id %>" />
+</form>
