@@ -1,0 +1,155 @@
+
+<%- include('../partials/head') %>
+</head>
+
+<body class="bg-gray-50">
+  <%- include('../partials/nav') %>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+    <!-- Back Button -->
+    <a href="/home"
+       class="inline-flex items-center gap-2 text-gray-600
+              hover:text-red-500 font-medium mb-6 transition">
+      ← Back to Homes
+    </a>
+
+    <!-- Home Heading -->
+    <div class="mb-6">
+      <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+        <%= home.houseName %>
+      </h1>
+
+      <div class="flex flex-wrap items-center gap-4 text-gray-600">
+        <span class="flex items-center gap-1">
+          <span class="text-yellow-500">★</span>
+          <span class="font-semibold text-gray-800">
+            <%= home.rating %>
+          </span>
+          <span>/ 10</span>
+        </span>
+
+        <span>•</span>
+
+        <span class="flex items-center gap-1">
+          📍 <%= home.location %>
+        </span>
+      </div>
+    </div>
+
+    <!-- Home Image Gallery -->
+    <div class="rounded-2xl overflow-hidden shadow-lg mb-10">
+      <img
+  src="<%= home.photoUrl %>"
+  alt="<%= home.houseName %>"
+  class="home-detail-image w-full object-cover"
+/>
+    </div>
+
+    <!-- Details and Booking Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+      <!-- Left: Home Information -->
+      <section class="lg:col-span-2">
+
+        <div class="border-b border-gray-200 pb-6 mb-6">
+          <h2 class="text-2xl font-bold text-gray-900 mb-3">
+            About this home
+          </h2>
+
+          <p class="text-gray-600 leading-7">
+            Welcome to <%= home.houseName %>!
+            Enjoy a comfortable stay at this beautiful property
+            located in <%= home.location %>.
+            This home is a great place to relax and enjoy your trip.
+          </p>
+        </div>
+
+        <!-- Property Highlights -->
+        <div class="border-b border-gray-200 pb-6 mb-6">
+          <h2 class="text-2xl font-bold text-gray-900 mb-5">
+            What this place offers
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+            <div class="flex items-center gap-3 text-gray-700">
+              <span class="text-2xl">🏡</span>
+              <span>Comfortable accommodation</span>
+            </div>
+
+            <div class="flex items-center gap-3 text-gray-700">
+              <span class="text-2xl">📍</span>
+              <span>Great location</span>
+            </div>
+
+            <div class="flex items-center gap-3 text-gray-700">
+              <span class="text-2xl">⭐</span>
+              <span>Rated <%= home.rating %> / 10</span>
+            </div>
+
+            <div class="flex items-center gap-3 text-gray-700">
+              <span class="text-2xl">🛏️</span>
+              <span>Relaxing stay</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="pb-6">
+          <h2 class="text-2xl font-bold text-gray-900 mb-3">
+            Where you'll be
+          </h2>
+
+          <p class="text-gray-600">
+            📍 <%= home.location %>
+          </p>
+        </div>
+
+      </section>
+
+      <!-- Right: Price and Booking Card -->
+      <aside class="lg:col-span-1">
+        <div class="bg-white rounded-2xl shadow-lg border
+                    border-gray-100 p-6 sticky top-24">
+
+          <div class="flex items-baseline gap-2 mb-5">
+            <span class="text-3xl font-bold text-gray-900">
+              ₹<%= home.price %>
+            </span>
+            <span class="text-gray-500">/ night</span>
+          </div>
+
+          <div class="flex items-center justify-between
+                      border-y border-gray-200 py-4 mb-5">
+            <span class="text-gray-600">Guest rating</span>
+            <span class="font-semibold text-gray-900">
+              ★ <%= home.rating %> / 10
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2 mb-5">
+            <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+            <span class="text-green-600 font-medium">
+              Available for booking
+            </span>
+          </div>
+
+          <%- include('../partials/favourite') %>
+
+          <p class="text-sm text-gray-500 text-center mt-4">
+            ₹<%= home.price %> per night
+          </p>
+
+        </div>
+      </aside>
+
+    </div>
+
+  </main>
+
+</body>
+</html>
+
+
