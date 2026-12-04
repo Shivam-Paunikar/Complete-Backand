@@ -10,6 +10,7 @@ exports.getIndex = (req, res, next) => {
       pageTitle: "airbnb Home",
       currentPage: "Index",
       isLoggedIn: req.isLoggedIn,
+      user: req.session.user,
     });
   });
 };
@@ -21,6 +22,7 @@ exports.getHomes = (req, res, next) => {
       pageTitle: "Home List",
       currentPage: "home",
       isLoggedIn: req.isLoggedIn,
+      user: req.session.user,
     }),
   );
 };
@@ -30,6 +32,7 @@ exports.getBookings = (req, res, next) => {
     pageTitle: "My Booking",
     currentPage: "bookings",
     isLoggedIn: req.isLoggedIn,
+    user: req.session.user,
   });
 };
 
@@ -44,6 +47,7 @@ exports.getFavouriteList = (req, res, next) => {
         pageTitle: "Favourites",
         currentPage: "favourite-list",
         isLoggedIn: req.isLoggedIn,
+        user: req.session.user,
       });
     });
 };
@@ -93,6 +97,7 @@ exports.getHomeDetails = (req, res, next) => {
         pageTitle: "Home Details",
         currentPage: "home",
         isLoggedIn: req.isLoggedIn,
+        user: req.session.user,
       });
     }
   });

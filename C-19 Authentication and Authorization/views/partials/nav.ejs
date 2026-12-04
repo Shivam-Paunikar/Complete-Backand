@@ -1,16 +1,18 @@
 
-
 <header class="bg-white text-gray-800 shadow-md sticky top-0 z-50">
   <nav class="container mx-auto px-4 py-4">
 
     <%
       const activePage = String(currentPage || '').toLowerCase();
+      
+      const activeClass = 'bg-red-500 text-white shadow-md';
+      const normalClass = 'text-gray-700 hover:bg-red-100 hover:text-red-500';
     %>
 
     <!-- Navbar Header -->
     <div class="flex justify-between items-center">
 
-      <!-- Airbnb Logo -->
+      <!-- Logo -->
       <a href="/" class="text-2xl font-bold text-red-500 tracking-wide">
         airbnb<span class="text-gray-800">.</span>
       </a>
@@ -22,35 +24,35 @@
 
           <li>
             <a href="/home"
-              class="<%= activePage === 'home' ? 'bg-red-500 text-white' : 'text-gray-700 hover:bg-red-100' %> block px-4 py-2 rounded-full font-medium transition duration-300">
+              class="<%= activePage === 'home' ? activeClass : normalClass %> block px-4 py-2 rounded-full font-medium transition duration-300">
               Home-List
             </a>
           </li>
 
           <li>
             <a href="/favourites"
-              class="<%= activePage === 'favourites' ? 'bg-red-500 text-white' : 'text-gray-700 hover:bg-red-100' %> block px-4 py-2 rounded-full font-medium transition duration-300">
+              class="<%= activePage === 'favourites' ? activeClass : normalClass %> block px-4 py-2 rounded-full font-medium transition duration-300">
               Favourites
             </a>
           </li>
 
           <li>
             <a href="/bookings"
-              class="<%= activePage === 'bookings' ? 'bg-red-500 text-white' : 'text-gray-700 hover:bg-red-100' %> block px-4 py-2 rounded-full font-medium transition duration-300">
+              class="<%= activePage === 'bookings' ? activeClass : normalClass %> block px-4 py-2 rounded-full font-medium transition duration-300">
               Bookings
             </a>
           </li>
 
           <li>
             <a href="/host/host-home-list"
-              class="<%= activePage === 'host-homes' ? 'bg-red-500 text-white' : 'text-gray-700 hover:bg-red-100' %> block px-4 py-2 rounded-full font-medium transition duration-300">
+              class="<%= activePage === 'host-homes' ? activeClass : normalClass %> block px-4 py-2 rounded-full font-medium transition duration-300">
               Host Homes
             </a>
           </li>
 
           <li>
             <a href="/host/add-home"
-              class="<%= activePage === 'addhome' ? 'bg-red-500 text-white' : 'text-gray-700 hover:bg-red-100' %> block px-4 py-2 rounded-full font-medium transition duration-300">
+              class="<%= activePage === 'addhome' ? activeClass : normalClass %> block px-4 py-2 rounded-full font-medium transition duration-300">
               Add Home
             </a>
           </li>
@@ -65,7 +67,7 @@
         <% if (!isLoggedIn) { %>
 
           <a href="/login"
-            class="<%= activePage === 'login' ? 'bg-red-500 text-white' : 'text-gray-700 hover:bg-red-100' %> px-4 py-2 rounded-full font-medium transition duration-300">
+            class="<%= activePage === 'login' ? activeClass : normalClass %> px-5 py-2 rounded-full font-medium transition duration-300">
             Login
           </a>
 
@@ -90,8 +92,8 @@
       <!-- Mobile Hamburger Button -->
       <button
         id="menu-btn"
-        class="md:hidden flex flex-col justify-center items-center w-10 h-10 border border-gray-300 rounded-lg hover:bg-gray-100 transition"
         type="button"
+        class="md:hidden flex flex-col justify-center items-center w-10 h-10 border border-gray-300 rounded-lg hover:bg-gray-100 transition"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
         aria-controls="mobile-menu">
@@ -104,8 +106,9 @@
 
     </div>
 
-    <!-- Mobile Navigation Menu -->
-    <div id="mobile-menu" class="hidden md:hidden mt-4 border-t border-gray-200 pt-4">
+    <!-- Mobile Navigation -->
+    <div id="mobile-menu"
+      class="hidden md:hidden mt-4 border-t border-gray-200 pt-4">
 
       <ul class="flex flex-col gap-2">
 
@@ -113,57 +116,53 @@
 
           <li>
             <a href="/home"
-              class="<%= activePage === 'home' ? 'bg-red-500 text-white' : 'text-gray-700 hover:bg-red-100' %> block px-4 py-3 rounded-lg font-medium transition duration-300">
+              class="<%= activePage === 'home' ? activeClass : normalClass %> block px-4 py-3 rounded-lg font-medium transition duration-300">
               Home-List
             </a>
           </li>
 
           <li>
             <a href="/favourites"
-              class="<%= activePage === 'favourites' ? 'bg-red-500 text-white' : 'text-gray-700 hover:bg-red-100' %> block px-4 py-3 rounded-lg font-medium transition duration-300">
+              class="<%= activePage === 'favourites' ? activeClass : normalClass %> block px-4 py-3 rounded-lg font-medium transition duration-300">
               Favourites
             </a>
           </li>
 
           <li>
             <a href="/bookings"
-              class="<%= activePage === 'bookings' ? 'bg-red-500 text-white' : 'text-gray-700 hover:bg-red-100' %> block px-4 py-3 rounded-lg font-medium transition duration-300">
+              class="<%= activePage === 'bookings' ? activeClass : normalClass %> block px-4 py-3 rounded-lg font-medium transition duration-300">
               Bookings
             </a>
           </li>
 
           <li>
             <a href="/host/host-home-list"
-              class="<%= activePage === 'host-homes' ? 'bg-red-500 text-white' : 'text-gray-700 hover:bg-red-100' %> block px-4 py-3 rounded-lg font-medium transition duration-300">
+              class="<%= activePage === 'host-homes' ? activeClass : normalClass %> block px-4 py-3 rounded-lg font-medium transition duration-300">
               Host Homes
             </a>
           </li>
 
           <li>
             <a href="/host/add-home"
-              class="<%= activePage === 'addhome' ? 'bg-red-500 text-white' : 'text-gray-700 hover:bg-red-100' %> block px-4 py-3 rounded-lg font-medium transition duration-300">
+              class="<%= activePage === 'addhome' ? activeClass : normalClass %> block px-4 py-3 rounded-lg font-medium transition duration-300">
               Add Home
             </a>
           </li>
 
         <% } %>
 
+        <!-- Mobile Authentication -->
         <li class="border-t border-gray-200 pt-3 mt-2">
+
           <% if (!isLoggedIn) { %>
 
             <a href="/login"
-              class="<%= activePage === 'login'
-                ? 'bg-red-500 text-white shadow-md'
-                : 'bg-white text-gray-700 hover:bg-red-100' %>
-                block text-center px-5 py-3 rounded-lg font-semibold transition-all duration-300">
+              class="<%= activePage === 'login' ? activeClass : normalClass %> block text-center px-5 py-3 rounded-lg font-semibold transition duration-300">
               Login
             </a>
 
             <a href="/signup"
-              class="<%= activePage === 'signup'
-                ? 'bg-red-500 text-white shadow-md'
-                : 'bg-white text-gray-700 hover:bg-red-100' %>
-                block text-center px-5 py-3 mt-2 rounded-lg font-semibold transition-all duration-300">
+              class="<%= activePage === 'signup' ? 'bg-red-600 text-white' : 'bg-red-500 text-white hover:bg-red-600' %> block text-center px-5 py-3 mt-2 rounded-lg font-semibold transition duration-300">
               Sign Up
             </a>
 
@@ -171,12 +170,13 @@
 
             <form action="/logout" method="POST">
               <button type="submit"
-                class="w-full text-left border border-red-500 text-red-500 px-4 py-3 rounded-lg font-semibold hover:bg-red-500 hover:text-white transition duration-300">
+                class="w-full border border-red-500 text-red-500 px-4 py-3 rounded-lg font-semibold hover:bg-red-500 hover:text-white transition duration-300">
                 Logout
               </button>
             </form>
 
           <% } %>
+
         </li>
 
       </ul>
@@ -186,17 +186,38 @@
   </nav>
 </header>
 
-<!-- Hamburger Menu JavaScript -->
+<!-- Mobile Menu JavaScript -->
 <script>
-  const menuBtn = document.getElementById("menu-btn");
-  const mobileMenu = document.getElementById("mobile-menu");
+  document.addEventListener("DOMContentLoaded", () => {
 
-  if (menuBtn && mobileMenu) {
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    if (!menuBtn || !mobileMenu) return;
+
+    // Toggle mobile menu
     menuBtn.addEventListener("click", () => {
-      mobileMenu.classList.toggle("hidden");
 
-      const isExpanded = !mobileMenu.classList.contains("hidden");
-      menuBtn.setAttribute("aria-expanded", isExpanded);
+      const isHidden = mobileMenu.classList.toggle("hidden");
+
+      menuBtn.setAttribute("aria-expanded", String(!isHidden));
+
     });
-  }
+
+    // Close menu after clicking a link
+    const menuLinks = mobileMenu.querySelectorAll("a");
+
+    menuLinks.forEach((link) => {
+
+      link.addEventListener("click", () => {
+
+        mobileMenu.classList.add("hidden");
+
+        menuBtn.setAttribute("aria-expanded", "false");
+
+      });
+
+    });
+
+  });
 </script>

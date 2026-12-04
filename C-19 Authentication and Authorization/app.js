@@ -3,9 +3,9 @@ const dns = require("dns");
 
 dns.setServers(["1.1.1.1", "8.8.8.8"]);
 
-const path = require("path");
-
 require("dotenv").config();
+
+const path = require("path");
 
 // External Module
 const express = require("express");
@@ -33,21 +33,51 @@ const store = new MongoDBStore({
   collection: "session",
 });
 
-app.use(express.urlencoded());
+// app.use(express.urlencoded());
+
+///
+app.use(express.urlencoded({ extended: true }));
+///
+
+
+// app.use(
+//   session({
+//     secret: "coding with shivam",
+//     resave: false,
+//     saveUninitialized: true,
+//     store,
+//   }),
+// );
+
+
+////
 app.use(
   session({
-    secret: "coding with shivam",
+    secret: process.env.SESSION_SECRET || "coding with shivam",
     resave: false,
-    saveUninitialized: true,
-    store,
-  }),
+    saveUninitialized: false,
+    store: store,
+    cookie: {
+      maxAge: 1000 * 60 * 60 * 24
+    }
+  })
 );
+////
 
+// app.use((req, res, next) => {
+//   req.isLoggedIn = req.session.isLoggedIn
+//   next();
+// });
+
+/////
 app.use((req, res, next) => {
-  req.isLoggedIn = req.session.isLoggedIn;
+  res.locals.isLoggedIn = Boolean(req.session.isLoggedIn);
+  res.locals.user = req.session.user || null;
   next();
 });
+////
 
+app.use(authRouter)
 app.use(storeRouter);
 app.use("/host", (req, res, next) => {
   if (req.isLoggedIn) {
@@ -57,7 +87,7 @@ app.use("/host", (req, res, next) => {
   }
 });
 app.use("/host", hostRouter);
-app.use(authRouter);
+
 
 app.use(express.static(path.join(rootDir, "public")));
 

@@ -1,22 +1,26 @@
 const { check, validationResult } = require("express-validator");
 const User = require("../models/user");
-const bcrypt = require("bcryptjs")
+const bcrypt = require("bcryptjs");
 
 exports.getLogin = (req, res, next) => {
   res.render("auth/login", {
     pageTitle: "Login",
-    currentPage: "Login",
+    currentPage: "login",
     isLoggedIn: false,
+    errors: [],
+    oldInput: { email: "" },
+    user: {},
   });
 };
 
 exports.getSignup = (req, res, next) => {
   res.render("auth/signup", {
     pageTitle: "Signup",
-    currentPage: "Signup",
+    currentPage: "signup",
     isLoggedIn: false,
     errors: [],
     oldInput: { firstName: "", lastName: "", email: "", userType: "" },
+    user: {},
   });
 };
 
@@ -29,7 +33,7 @@ exports.postSignup = [
     .withMessage("First Name should contain only alphabets"),
 
   check("lastName")
-    .matches(/^[A-Za-z\s]+$/)
+    .matches(/^[A-Za-z\s]*$/)
     .withMessage("Last Name should contain only alphabets"),
 
   check("email")
@@ -38,17 +42,17 @@ exports.postSignup = [
     .normalizeEmail(),
 
   check("password")
-    .trim()
     .isLength({ min: 8 })
-    .withMessage("Password must be at least 8 characters long")
+    .withMessage("Password should be atleast 8 characters long")
     .matches(/[A-Z]/)
-    .withMessage("Password must contain at least one uppercase letter")
+    .withMessage("Password should contain atleast one uppercase letter")
     .matches(/[a-z]/)
-    .withMessage("Password must contain at least one lowercase letter")
+    .withMessage("Password should contain atleast one lowercase letter")
     .matches(/[0-9]/)
-    .withMessage("Password must contain at least one number")
-    .matches(/[!@#$%^&*(),.?":{}|<>]/)
-    .withMessage("Password must contain at least one special character"),
+    .withMessage("Password should contain atleast one number")
+    .matches(/[!@&]/)
+    .withMessage("Password should contain atleast one special character")
+    .trim(),
 
   check("confirmPassword")
     .trim()
@@ -63,11 +67,17 @@ exports.postSignup = [
     .notEmpty()
     .withMessage("Please select a user type")
     .isIn(["guest", "host"])
-    .withMessage("User type must be either Guest or Host"),
+    .withMessage("Invalid user type"),
 
   check("terms")
-    .equals("on")
-    .withMessage("You must agree to the Terms and Conditions"),
+    .notEmpty()
+    .withMessage("Please accept the terms and conditions")
+    .custom((value, { req }) => {
+      if (value !== "on") {
+        throw new Error("Please accept the terms and conditions");
+      }
+      return true;
+    }),
 
   (req, res, next) => {
     const { firstName, lastName, email, password, userType } = req.body;
@@ -79,35 +89,125 @@ exports.postSignup = [
         isLoggedIn: false,
         errors: errors.array().map((err) => err.msg),
         oldInput: { firstName, lastName, email, password, userType },
+        user: {},
       });
     }
 
-    bcrypt.hash(password, 12)
-    .then(hashedPassword => {
-      const user = new User({firstName, lastName, email, password: hashedPassword, userType})
-      return user.save()
-    })
-    .then(() => {
-      res.redirect("/login")
-    }).catch(err => {
-      return res.status(422).render("auth/signup", {
+    bcrypt
+      .hash(password, 12)
+      .then((hashedPassword) => {
+        const user = new User({
+          firstName,
+          lastName,
+          email,
+          password: hashedPassword,
+          userType,
+        });
+        return user.save();
+      })
+      .then(() => {
+        res.redirect("/login");
+      })
+      .catch((err) => {
+        return res.status(422).render("auth/signup", {
           pageTitle: "Signup",
           currentPage: "signup",
           isLoggedIn: false,
           errors: [err.message],
-          oldInput: { firstName, lastName, email, password, userType },
+          oldInput: { firstName, lastName, email, userType },
+          user: {},
         });
-    })
+      });
   },
 ];
 
-exports.postLogin = (req, res, next) => {
-  console.log(req.body);
-  req.session.isLoggedIn = true;
-  // res.cookie("isLoggedIn", true)
-  // req.isLoggedIn = true;
-  res.redirect("/");
+// exports.postLogin = async (req, res, next) => {
+//   const { email, password } = req.body;
+//   const user = await User.findOne({ email });
+//   if (!user) {
+//     return res.status(422).render("auth/login", {
+//       pageTitle: "Login",
+//       currentPage: "login",
+//       isLoggedIn: false,
+//       errors: ["User does not exist"],
+//       oldInput: { email },
+//       user: {},
+//     });
+//   }
+
+//   const isMatch = await bcrypt.compare(password, user.password);
+//   if (!isMatch) {
+//     return res.status(422).render("auth/login", {
+//       pageTitle: "Login",
+//       currentPage: "login",
+//       isLoggedIn: false,
+//       errors: ["Invalid Password"],
+//       oldInput: { email },
+//       user: {},
+//     });
+//   }
+
+//   req.session.isLoggedIn = true;
+//   req.session.user = user;
+//   await req.session.save();
+
+//   res.redirect("/");
+// };
+
+////
+
+exports.postLogin = async (req, res, next) => {
+  try {
+    const email = req.body.email?.trim().toLowerCase();
+    const password = req.body.password;
+
+    const user = await User.findOne({ email });
+
+    if (!user) {
+      return res.status(422).render("auth/login", {
+        pageTitle: "Login",
+        currentPage: "login",
+        errors: ["User does not exist"],
+        oldInput: { email },
+        user: {},
+      });
+    }
+
+    const isMatch = await bcrypt.compare(password, user.password);
+
+    if (!isMatch) {
+      return res.status(422).render("auth/login", {
+        pageTitle: "Login",
+        currentPage: "login",
+        errors: ["Invalid Password"],
+        oldInput: { email },
+        user: {},
+      });
+    }
+
+    req.session.isLoggedIn = true;
+
+    req.session.user = {
+      _id: user._id.toString(),
+      firstName: user.firstName,
+      lastName: user.lastName,
+      email: user.email,
+      userType: user.userType,
+    };
+
+    req.session.save((err) => {
+      if (err) {
+        return next(err);
+      }
+
+      res.redirect("/");
+    });
+  } catch (err) {
+    next(err);
+  }
 };
+
+////
 
 exports.postLogout = (req, res, next) => {
   req.session.destroy(() => {
